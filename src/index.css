@@ -1,0 +1,466 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+
+  margin: 0;
+
+  background: black;
+
+  color: white;
+
+  overflow-x: hidden;
+
+  font-family: 'Orbitron', sans-serif;
+
+  cursor: none;
+}
+
+/* =========================================
+   REAL CRT TV GLITCH
+========================================= */
+
+.crt-container {
+
+  position: relative;
+
+  display: inline-block;
+
+  overflow: visible;
+}
+
+/* MAIN TEXT */
+
+.crt-main {
+
+  position: relative;
+
+  z-index: 5;
+
+  color: white;
+
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.9),
+    0 0 25px rgba(255, 255, 255, 0.25);
+
+  animation:
+    crtShake 6s infinite;
+}
+
+/* RED RGB */
+
+.crt-red {
+
+  position: absolute;
+
+  inset: 0;
+
+  color: red;
+
+  opacity: 0.16;
+
+  transform: translateX(-1px);
+
+  mix-blend-mode: screen;
+
+  animation:
+    rgbRed 4s infinite;
+}
+
+/* CYAN RGB */
+
+.crt-cyan {
+
+  position: absolute;
+
+  inset: 0;
+
+  color: cyan;
+
+  opacity: 0.16;
+
+  transform: translateX(1px);
+
+  mix-blend-mode: screen;
+
+  animation:
+    rgbCyan 4s infinite;
+}
+
+/* CRT LINES */
+
+.crt-lines {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 10;
+
+  pointer-events: none;
+
+  background:
+    repeating-linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.08) 0px,
+      transparent 2px,
+      transparent 4px);
+
+  opacity: 0.25;
+
+  animation:
+    scanFlicker 0.08s infinite;
+}
+
+/* TV TEAR */
+
+.crt-tear {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 12;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(transparent 0%,
+      rgba(255, 255, 255, 0.12) 50%,
+      transparent 100%);
+
+  opacity: 0;
+
+  animation:
+    tearMove 7s infinite;
+}
+
+/* =========================================
+   CRT ANIMATIONS
+========================================= */
+
+@keyframes crtShake {
+
+  0%,
+  96%,
+  100% {
+    transform: translate(0);
+  }
+
+  97% {
+    transform: translateX(-4px);
+  }
+
+  98% {
+    transform: translateX(5px);
+  }
+
+  99% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes rgbRed {
+
+  0%,
+  95%,
+  100% {
+    transform: translateX(-3px);
+    opacity: 0.35;
+  }
+
+  96% {
+    transform: translateX(-10px);
+    opacity: 0.8;
+  }
+
+  97% {
+    transform: translateX(6px);
+  }
+
+  98% {
+    transform: translateX(-5px);
+  }
+}
+
+@keyframes rgbCyan {
+
+  0%,
+  95%,
+  100% {
+    transform: translateX(3px);
+    opacity: 0.35;
+  }
+
+  96% {
+    transform: translateX(10px);
+    opacity: 0.8;
+  }
+
+  97% {
+    transform: translateX(-6px);
+  }
+
+  98% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes scanFlicker {
+
+  0% {
+    opacity: 0.18;
+  }
+
+  50% {
+    opacity: 0.28;
+  }
+
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes tearMove {
+
+  0%,
+  92%,
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  93% {
+    opacity: 0.8;
+  }
+
+  94% {
+    transform: translateY(0%);
+  }
+
+  95% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   CURSOR
+========================================= */
+
+#cursor {
+
+  position: fixed;
+
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.12);
+
+  border:
+    1px solid rgba(255, 255, 255, 0.9);
+
+  box-shadow:
+    0 0 18px rgba(255, 255, 255, 0.9),
+    0 0 40px rgba(255, 255, 255, 0.25);
+
+  pointer-events: none;
+
+  z-index: 99999;
+
+  transform:
+    translate(-50%, -50%);
+
+  transition:
+    transform 0.03s linear;
+
+  backdrop-filter: blur(2px);
+}
+
+/* =========================================
+   CANVAS
+========================================= */
+
+canvas {
+
+  image-rendering: optimizeSpeed;
+
+  transform:
+    translateZ(0);
+
+  backface-visibility: hidden;
+}
+
+@keyframes float {
+
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-16px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes float2 {
+
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-28px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+
+
+}
+
+@keyframes float {
+
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-18px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float-1 {
+  animation: float1 7s ease-in-out infinite;
+}
+
+.float-2 {
+  animation: float2 9s ease-in-out infinite;
+}
+
+.float-3 {
+  animation: float3 11s ease-in-out infinite;
+}
+
+.float-4 {
+  animation: float4 8s ease-in-out infinite;
+}
+
+@keyframes float1 {
+
+  0% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(1deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+}
+
+@keyframes float2 {
+
+  0% {
+    transform: translateY(0px) rotate(1deg);
+  }
+
+  50% {
+    transform: translateY(-28px) rotate(-1deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(1deg);
+  }
+}
+
+@keyframes float3 {
+
+  0% {
+    transform: translateY(0px) rotate(-0.5deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(0.5deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(-0.5deg);
+  }
+}
+
+@keyframes float4 {
+
+  0% {
+    transform: translateY(0px) rotate(0.5deg);
+  }
+
+  50% {
+    transform: translateY(-22px) rotate(-0.5deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0.5deg);
+  }
+}
+
+.project-tilt {
+
+  perspective: 1200px;
+
+  transition:
+    transform 0.2s ease;
+
+  transform-style:
+    preserve-3d;
+}
+
+.card-shine::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+ background:
+  linear-gradient(
+    120deg,
+    transparent 10%,
+    rgba(34,211,238,0.18) 35%,
+    rgba(255,255,255,0.22) 50%,
+    rgba(168,85,247,0.18) 65%,
+    transparent 90%
+  );
+
+  transform:
+    translateX(-120%);
+
+  transition:
+    transform 0.8s ease;
+
+  pointer-events: none;
+}
+
+.card-shine:hover::before {
+
+  transform:
+    translateX(120%);
+}
